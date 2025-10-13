@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+
+  <!-- Homepage -->
+  <url>
+    <loc>https://alpinespringspkr.com/</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- About the Hotel -->
+  <url>
+    <loc>https://alpinespringspkr.com/about</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Rooms & Suites -->
+  <url>
+    <loc>https://alpinespringspkr.com/rooms</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Deluxe Room -->
+  <url>
+    <loc>https://alpinespringspkr.com/room/super-deluxe-family-rooms</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Family Suite -->
+  <url>
+    <loc>https://alpinespringspkr.com/room/family-suites</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+ 
+
+  <!-- Gallery -->
+  <url>
+    <loc>https://alpinespringspkr.com/gallery</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Location / Map -->
+  <url>
+    <loc>https://www.google.com/maps/place/Pokhara+Alpine+%26+Springs/@27.978532,84.212128,10z/data=!4m9!3m8!1s0x399595ef0b304c35:0xe0a83120517201fa!5m2!4m1!1i2!8m2!3d28.2103361!4d83.9578156!16s%2Fg%2F11vpdbb53t?hl=en&entry=ttu&g_ep=EgoyMDI1MDcyOC4wIKXMDSoASAFQAw%3D%3D</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Contact & Booking -->
+  <url>
+    <loc>https://alpinespringspkr.com/contact</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+ <url>
+    <loc>https://alpinespringspkr.com/booking</loc>
+    <lastmod>2025-04-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.2</priority>
+  </url>
+ 
+
+
+</urlset>

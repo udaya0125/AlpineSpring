@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+h1, p, a {
+    font-family: "lora", sans-serif;
+
+}
+h2{
+    font-family: "cormorant garamond", sans-serif;
+
+}
+
+
+
+::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background:white ;
+  }
+  
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #c19a6b;
+  }
+  
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c19a6b;
+  }
+
+  
+  html {
+    scroll-behavior: smooth;
+}

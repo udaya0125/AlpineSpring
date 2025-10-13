@@ -1,0 +1,87 @@
+  
+  
+  [
+  {
+    "id": 1,
+    "title": "Apartment  Suites",
+    "slug": "apartment-suites",
+    "roomType": "5021055",
+  
+    "description": "A Apartment Room is a type of hotel accommodation specifically designed to comfortably accommodate families, typically offering more space and additional amenities compared to standard rooms. These rooms are ideal for parents traveling with children, as they provide extra sleeping capacity, more living space, and often family-friendly features.",
+    "image": "/Images/apartment.jpg"
+   
+  },
+  {
+    "id": 2,
+    "title": "Deluxe Family Rooms",
+    "slug": "super-deluxe-family-rooms",
+  "roomType": "5027725",
+    "description": "A Deluxe Family Room is a type of hotel accommodation specifically designed to comfortably accommodate families, typically offering more space and additional amenities compared to standard rooms. These rooms are ideal for parents traveling with children, as they provide extra sleeping capacity, more living space, and often family-friendly features.",
+    "image": "/Images/deluxefam.jpg"
+   
+  },
+   
+  {
+    "id": 3,
+    "title": " Family Suites",
+    "slug": "family-suites",
+  "roomType": "5021055",
+    "description": "A Family Suite is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/room5.jpg"
+   
+  },
+  {
+    "id": 4,
+    "title": " King Suites",
+    "slug": "king-suites",
+  "roomType": "5027724",
+    "description": "A King Suite is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/k.jpg"
+   
+  },
+  {
+    "id": 5,
+    "title": " Queen Suites",
+    "slug": "queen-suites",
+  "roomType": "5021053",
+    "description": "A Queen Suite is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/room4.jpg"
+   
+  },
+  {
+    "id": 6,
+    "title": " Superior Suites",
+    "slug": "superior-suites",
+  "roomType": "5021054",
+    "description": "A superior Suite is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/sup.jpg"
+   
+  },
+   {
+    "id": 7,
+    "title": " Duplex Apartment",
+    "slug": "duplex-apartment",
+  "roomType": "5021054",
+    "description": "A Duplex Apartment is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/duplexapartment.jpg"
+   
+  },
+   {
+    "id": 8,
+    "title": " Deluxe Double Room",
+    "slug": "deluxe-double-room",
+  "roomType": "5021054",
+    "description": "A Deluxe Double Room is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/dd.jpg"
+   
+  },
+   {
+    "id": 9,
+    "title": " Deluxe Triple Room",
+    "slug": "deluxe-triple-room",
+  "roomType": "5021054",
+    "description": "A Deluxe Triple Room is a spacious and thoughtfully designed hotel accommodation specifically tailored to meet the needs of families traveling together. Whether you're with young children, teenagers, or multiple generations, family suites provide extra room, comfort, and convenience that standard hotel rooms often can't offer.",
+    "image": "/Images/dt.jpg"
+   
+  }
+]
