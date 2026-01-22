@@ -21,38 +21,32 @@ class HomeController extends Controller
     /**
      * Store a newly uploaded image (one image per record).
      */
-    public function store(Request $request)
-    {
-        $request->validate([
-            'images.*' => 'required|image|mimes:jpg,jpeg,png,gif|max:2048', // Match GalleryController
-        ]);
+   public function store(Request $request)
+{
+    $request->validate([
+        'image_path' => 'required|array',
+        'image_path.*' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+    ]);
 
-        $createdHomes = [];
+    $createdHomes = [];
 
-        if ($request->hasFile('images')) {
-            foreach ($request->file('images') as $image) {
-                $path = $image->store('uploads/home', 'public'); // Match folder structure
+    if ($request->hasFile('image_path')) {
+        foreach ($request->file('image_path') as $image) {
+            $path = $image->store('uploads/home', 'public');
 
-                $home = Home::create([
-                    'image_path' => $path,
-                ]);
+            $home = Home::create([
+                'image_path' => $path,
+            ]);
 
-                $createdHomes[] = $home;
-
-                // Create activity log for each image uploaded
-                ActivityLogs::create([
-                    'name' => $request->user() ? $request->user()->name : 'System',
-                    'ip_address' => $request->ip(),
-                    'title' => 'Home Image Uploaded - ' . basename($path)
-                ]);
-            }
+            $createdHomes[] = $home;
         }
-
-        return response()->json([
-            'message' => 'Images uploaded successfully!',
-            'data' => $createdHomes,
-        ]);
     }
+
+    return response()->json([
+        'message' => 'Images uploaded successfully!',
+        'data' => $createdHomes,
+    ], 201);
+}
 
     /**
      * Update the specified image record (replace single image).

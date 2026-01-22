@@ -154,6 +154,13 @@ const EditRoomForm = ({
                     URL.revokeObjectURL(image.url);
                 }
             });
+
+            // Show success message
+            alert("Room details updated successfully!");
+
+            // Trigger reload to refresh the room list
+            setReloadTrigger((prev) => !prev);
+
         } catch (error) {
             console.error("Error updating room:", error);
             alert("Failed to update room. Please try again.");

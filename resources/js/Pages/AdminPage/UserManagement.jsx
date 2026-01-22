@@ -10,9 +10,6 @@ import {
     Trash2,
     User,
     Mail,
-    Phone,
-    Calendar,
-    X,
 } from "lucide-react";
 import AdminWrapper from "@/AdminComponents/AdminWrapper";
 import axios from "axios";

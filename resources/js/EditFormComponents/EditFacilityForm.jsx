@@ -28,6 +28,7 @@ const EditFacilityForm = ({
         defaultValues: {
             title: "",
             description: "",
+            category: "",
             image: null,
         }
     });
@@ -41,6 +42,7 @@ const EditFacilityForm = ({
             // Set form values using react-hook-form
             setValue("title", editingFacility.title || "");
             setValue("description", editingFacility.description || "");
+            setValue("category", editingFacility.category || "");
             setValue("image", null);
             
             // Set preview to existing image
@@ -62,13 +64,14 @@ const EditFacilityForm = ({
 
     // Handle Submit
     const onSubmit = async (data) => {
-        if (!data.title || !data.description) {
+        if (!data.title || !data.description || !data.category) {
             return; // Validation will handle this
         }
 
         const formData = new FormData();
         formData.append('title', data.title);
         formData.append('description', data.description);
+        formData.append('category', data.category);
         
         if (data.image instanceof File) {
             formData.append('image', data.image);
@@ -153,6 +156,38 @@ const EditFacilityForm = ({
                         />
                         {errors.title && (
                             <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                        )}
+                    </div>
+
+                    {/* Category Field */}
+                    <div>
+                        <label
+                            htmlFor="category"
+                            className="block text-sm font-medium text-gray-700 mb-1"
+                        >
+                            Category *
+                        </label>
+                        <input
+                            type="text"
+                            id="category"
+                            {...register("category", { 
+                                required: "Category is required",
+                                minLength: {
+                                    value: 2,
+                                    message: "Category must be at least 2 characters"
+                                },
+                                maxLength: {
+                                    value: 100,
+                                    message: "Category must be less than 100 characters"
+                                }
+                            })}
+                            className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
+                                errors.category ? "border-red-500" : "border-gray-300"
+                            }`}
+                            placeholder="Enter facility category (e.g., Sports, Accommodation, Dining)"
+                        />
+                        {errors.category && (
+                            <p className="mt-1 text-sm text-red-600">{errors.category.message}</p>
                         )}
                     </div>
 

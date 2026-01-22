@@ -43,7 +43,7 @@ class RoomController extends Controller
     {
         $request->validate([
             'title'       => 'required|string|max:255',
-            'room_no'     => 'required|string|max:50|unique:rooms,room_no',
+            'room_no'     => 'required|string|max:50',
             'description' => 'nullable|string',
             'images.*'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
@@ -122,7 +122,7 @@ class RoomController extends Controller
 
         $request->validate([
             'title'       => 'sometimes|required|string|max:255',
-            'room_no'     => 'sometimes|required|string|max:50|unique:rooms,room_no,' . $room->id,
+            'room_no'     => 'sometimes|required|string|max:50' ,
             'description' => 'nullable|string',
             'images.*'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
