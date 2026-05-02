@@ -228,7 +228,6 @@
 
 // export default Gallery;
 
-
 import AddGalleryForm from "@/AddFormComponents/AddGalleryForm";
 import AdminWrapper from "@/AdminComponents/AdminWrapper";
 import { Camera, ChevronLeft, ChevronRight, X, Trash } from "lucide-react";
@@ -241,7 +240,7 @@ const Gallery = () => {
     const [selectedIndex, setSelectedIndex] = useState(null);
     const [showForm, setShowForm] = useState(false);
     const [reloadTrigger, setReloadTrigger] = useState(false);
-    
+
     // Pagination states
     const [currentPage, setCurrentPage] = useState(0);
     const itemsPerPage = 9;
@@ -272,7 +271,7 @@ const Gallery = () => {
         // Close modal when changing pages
         setSelectedIndex(null);
         // Scroll to top when changing pages
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     // Delete function
@@ -323,7 +322,7 @@ const Gallery = () => {
     const showPrev = (e) => {
         e.stopPropagation();
         setSelectedIndex((prev) =>
-            prev === 0 ? currentItems.length - 1 : prev - 1
+            prev === 0 ? currentItems.length - 1 : prev - 1,
         );
     };
 
@@ -458,7 +457,10 @@ const Gallery = () => {
                                     className="absolute top-1/2 left-0 sm:-left-10 transform -translate-y-1/2 text-white text-2xl sm:text-4xl hover:text-gray-300 z-20 p-1 sm:p-0"
                                     aria-label="Previous image"
                                 >
-                                    <ChevronLeft size={28} className="sm:w-9 sm:h-9" />
+                                    <ChevronLeft
+                                        size={28}
+                                        className="sm:w-9 sm:h-9"
+                                    />
                                 </button>
 
                                 {/* Next button - responsive positioning */}
@@ -467,7 +469,10 @@ const Gallery = () => {
                                     className="absolute top-1/2 right-0 sm:-right-10 transform -translate-y-1/2 text-white text-2xl sm:text-4xl hover:text-gray-300 z-20 p-1 sm:p-0"
                                     aria-label="Next image"
                                 >
-                                    <ChevronRight size={28} className="sm:w-9 sm:h-9" />
+                                    <ChevronRight
+                                        size={28}
+                                        className="sm:w-9 sm:h-9"
+                                    />
                                 </button>
 
                                 {/* Trash Button */}
@@ -475,20 +480,25 @@ const Gallery = () => {
                                     onClick={(e) =>
                                         handleDelete(
                                             getImageId(
-                                                currentItems[selectedIndex]
+                                                currentItems[selectedIndex],
                                             ),
-                                            e
+                                            e,
                                         )
                                     }
                                     className="absolute top-3 sm:top-4 right-10 sm:right-16 p-2 sm:p-3 rounded-full bg-red-500 text-white z-20 hover:bg-red-600 transition"
                                     aria-label="Delete image"
                                 >
-                                    <Trash size={16} className="sm:w-5 sm:h-5" />
+                                    <Trash
+                                        size={16}
+                                        className="sm:w-5 sm:h-5"
+                                    />
                                 </button>
 
                                 {/* Modal Image */}
                                 <img
-                                    src={getImageUrl(currentItems[selectedIndex])}
+                                    src={getImageUrl(
+                                        currentItems[selectedIndex],
+                                    )}
                                     alt={`Gallery image ${offset + selectedIndex + 1}`}
                                     className="max-h-[70vh] sm:max-h-[85vh] w-full mx-auto rounded-lg sm:rounded-xl shadow-2xl object-contain"
                                     onClick={(e) => e.stopPropagation()}
