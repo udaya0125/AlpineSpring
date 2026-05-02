@@ -76,7 +76,7 @@ const UserManagement = () => {
 
         try {
             const response = await axios.delete(
-                route("ouruser.destroy", { id })
+                route("ouruser.destroy", { id }),
             );
             setReloadTrigger((prev) => !prev);
             console.log("User deleted successfully:", response.data.message);
@@ -133,7 +133,7 @@ const UserManagement = () => {
                         ) : (
                             <div
                                 className={`w-10 h-10 rounded-full flex items-center justify-center ${getColorClass(
-                                    row.original.name
+                                    row.original.name,
                                 )}`}
                             >
                                 <span className="font-bold text-sm">
@@ -190,7 +190,7 @@ const UserManagement = () => {
                 width: 120,
             },
         ],
-        []
+        [],
     );
     console.log(allUsers);
 
@@ -216,7 +216,7 @@ const UserManagement = () => {
             initialState: { pageIndex: 0, pageSize: 10 },
         },
         useSortBy,
-        usePagination
+        usePagination,
     );
     console.log(allUsers);
     return (
@@ -264,7 +264,7 @@ const UserManagement = () => {
                                     {headerGroup.headers.map((column) => (
                                         <th
                                             {...column.getHeaderProps(
-                                                column.getSortByToggleProps()
+                                                column.getSortByToggleProps(),
                                             )}
                                             className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                                         >
