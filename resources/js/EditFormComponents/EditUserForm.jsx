@@ -3,17 +3,17 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const EditUserForm = ({ 
-    showForm, 
-    setShowForm, 
+const EditUserForm = ({
+    showForm,
+    setShowForm,
     editingUser,
     setEditingUser,
-    setReloadTrigger 
+    setReloadTrigger,
 }) => {
     const [submitting, setSubmitting] = useState(false);
     const [previewImage, setPreviewImage] = useState(null);
     const [imageFile, setImageFile] = useState(null);
-    
+
     const imgurl = import.meta.env.VITE_IMAGE_PATH;
 
     const {
@@ -38,7 +38,7 @@ const EditUserForm = ({
         if (editingUser) {
             setValue("name", editingUser.name || "");
             setValue("email", editingUser.email || "");
-            
+
             // Set preview image if exists
             if (editingUser.image) {
                 setPreviewImage(`${imgurl}/${editingUser.image}`);
@@ -83,7 +83,7 @@ const EditUserForm = ({
                     headers: {
                         "Content-Type": "multipart/form-data",
                     },
-                }
+                },
             );
             setReloadTrigger((prev) => !prev);
             return response.data;
@@ -98,7 +98,7 @@ const EditUserForm = ({
         const file = e.target.files[0];
         if (file) {
             setValue("image", [file]);
-            
+
             // Create preview
             const imageUrl = URL.createObjectURL(file);
             setPreviewImage(imageUrl);
@@ -114,11 +114,11 @@ const EditUserForm = ({
     // Handle Form Submit
     const onSubmit = async (data) => {
         const formData = new FormData();
-        
+
         // Append form data
         formData.append("name", data.name);
         formData.append("email", data.email);
-        
+
         // Append image if exists
         if (imageFile) {
             formData.append("image", imageFile);
@@ -130,7 +130,9 @@ const EditUserForm = ({
             handleCancel();
         } catch (error) {
             console.log("Error saving data", error);
-            alert("Error updating user. Please check the form data and try again.");
+            alert(
+                "Error updating user. Please check the form data and try again.",
+            );
         } finally {
             setSubmitting(false);
         }
@@ -144,7 +146,7 @@ const EditUserForm = ({
         setShowForm(false);
 
         // Revoke object URL to avoid memory leaks
-        if (previewImage && previewImage.startsWith('blob:')) {
+        if (previewImage && previewImage.startsWith("blob:")) {
             URL.revokeObjectURL(previewImage);
         }
     };
@@ -184,7 +186,9 @@ const EditUserForm = ({
                             <input
                                 type="text"
                                 id="name"
-                                {...register("name", { required: "Name is required" })}
+                                {...register("name", {
+                                    required: "Name is required",
+                                })}
                                 className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
                                     errors.name
                                         ? "border-red-500"
@@ -216,12 +220,12 @@ const EditUserForm = ({
                             <input
                                 type="email"
                                 id="email"
-                                {...register("email", { 
+                                {...register("email", {
                                     required: "Email is required",
                                     pattern: {
                                         value: /^\S+@\S+$/i,
-                                        message: "Invalid email address"
-                                    }
+                                        message: "Invalid email address",
+                                    },
                                 })}
                                 className={`w-full pl-10 pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors ${
                                     errors.email
@@ -236,7 +240,7 @@ const EditUserForm = ({
                                 {errors.email.message}
                             </p>
                         )}
-                    </div>    
+                    </div>
 
                     {/* Image Upload - Updated to match EditAboutUsForm */}
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-blue-400 transition-colors">
@@ -268,7 +272,9 @@ const EditUserForm = ({
                     {previewImage && (
                         <div>
                             <h3 className="text-md font-medium text-gray-700 mb-3">
-                                {imageFile instanceof File ? "New Image Preview" : "Current Image"}
+                                {imageFile instanceof File
+                                    ? "New Image Preview"
+                                    : "Current Image"}
                             </h3>
                             <div className="flex justify-center">
                                 <div className="relative group">
