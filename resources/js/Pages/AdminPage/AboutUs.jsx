@@ -5,7 +5,6 @@ import axios from "axios";
 import AddAboutUsForm from "@/AddFormComponents/AddAboutUsForm";
 import EditAboutUsForm from "@/EditFormComponents/EditAboutUsForm";
 
-
 const AboutUs = () => {
     const [showAddForm, setShowAddForm] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
@@ -31,7 +30,9 @@ const AboutUs = () => {
 
     // handleDelete
     const handleDelete = async (id) => {
-        if (!confirm("Are you sure you want to delete this About Us content?")) {
+        if (
+            !confirm("Are you sure you want to delete this About Us content?")
+        ) {
             return;
         }
 
@@ -60,12 +61,12 @@ const AboutUs = () => {
         setEditingAboutus(null);
     };
 
-
     const hasContent = allAboutus.length > 0;
 
-   
     const renderAboutUsItem = (about, index, isMain = false) => (
-        <div className={`max-w-6xl mx-auto flex flex-col md:flex-row gap-8 relative ${!isMain ? 'mt-12' : ''}`}>
+        <div
+            className={`max-w-6xl mx-auto flex flex-col md:flex-row gap-8 relative ${!isMain ? "mt-12" : ""}`}
+        >
             {/* Left Image Section */}
             <div className="w-full md:w-1/2 flex justify-center">
                 <div className="p-6">
@@ -77,7 +78,9 @@ const AboutUs = () => {
                         />
                     ) : (
                         <div className="w-full h-[250px] md:h-[465px] lg:h-[600px] bg-gray-200 rounded-2xl shadow-lg flex items-center justify-center">
-                            <span className="text-gray-500">No image added</span>
+                            <span className="text-gray-500">
+                                No image added
+                            </span>
                         </div>
                     )}
                 </div>
@@ -125,7 +128,7 @@ const AboutUs = () => {
                     <h1 className="text-2xl md:text-3xl font-bold text-gray-800">
                         About Us
                     </h1>
-                    
+
                     {!hasContent && (
                         <button
                             onClick={handleAddNew}
@@ -139,8 +142,8 @@ const AboutUs = () => {
 
                 {/* Add Form - Only show when no content exists */}
                 {!hasContent && (
-                    <AddAboutUsForm 
-                        showForm={showAddForm} 
+                    <AddAboutUsForm
+                        showForm={showAddForm}
                         setShowForm={setShowAddForm}
                         setReloadTrigger={setReloadTrigger}
                         onClose={handleFormClose}
@@ -148,8 +151,8 @@ const AboutUs = () => {
                 )}
 
                 {/* Edit Form */}
-                <EditAboutUsForm 
-                    showForm={showEditForm} 
+                <EditAboutUsForm
+                    showForm={showEditForm}
                     setShowForm={setShowEditForm}
                     editingAboutus={editingAboutus}
                     setEditingAboutus={setEditingAboutus}
@@ -161,9 +164,9 @@ const AboutUs = () => {
                 {hasContent ? (
                     renderAboutUsItem(allAboutus[0], 0, true)
                 ) : (
-                   <div></div>
+                    <div></div>
                 )}
-                
+
                 {/* Additional content sections - Only show when content exists */}
                 {hasContent && allAboutus.length > 1 && (
                     <div className="max-w-6xl mx-auto">
