@@ -413,7 +413,7 @@ const AdminSideBar = ({
                     </Link>
                 </nav>
 
-                <div className="p-4 border-t border-gray-100 bg-gradient-to-r from-gray-50 to-slate-50">
+                {/* <div className="p-4 border-t border-gray-100 bg-gradient-to-r from-gray-50 to-slate-50">
                     {!collapsed ? (
                         <>
                             <div className="flex items-center space-x-3 mb-4 p-3 bg-white rounded-xl shadow-sm">
@@ -490,7 +490,7 @@ const AdminSideBar = ({
                             </button>
                         </div>
                     )}
-                </div>
+                </div> */}
             </div>
         </div>
     );
