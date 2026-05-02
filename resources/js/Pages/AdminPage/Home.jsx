@@ -226,7 +226,7 @@ const Home = () => {
 
         try {
             const response = await axios.delete(
-                route("ourhome.destroy", { id: id })
+                route("ourhome.destroy", { id: id }),
             );
             console.log(response.data);
             setReloadTrigger((prev) => !prev);
@@ -258,7 +258,7 @@ const Home = () => {
                     headers: {
                         "Content-Type": "multipart/form-data",
                     },
-                }
+                },
             );
             setReloadTrigger((prev) => !prev);
             setShowEditForm(false);
