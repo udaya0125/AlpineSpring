@@ -17,7 +17,7 @@ import EditFacilityForm from "@/EditFormComponents/EditFacilityForm";
 const Facility = () => {
     const [allFacility, setAllFacility] = useState([]);
     const [reloadTrigger, setReloadTrigger] = useState(false);
-    const [editingFacility, setEditingFacility] = useState(null); 
+    const [editingFacility, setEditingFacility] = useState(null);
     const [showAddForm, setShowAddForm] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
 
@@ -42,7 +42,7 @@ const Facility = () => {
         if (!confirm("Are you sure you want to delete this facility?")) {
             return;
         }
-        
+
         try {
             await axios.delete(route("ourfacility.destroy", id));
             setReloadTrigger((prev) => !prev);
@@ -84,7 +84,7 @@ const Facility = () => {
                     headers: {
                         "Content-Type": "multipart/form-data",
                     },
-                }
+                },
             );
             setReloadTrigger((prev) => !prev);
             return response.data;
@@ -96,8 +96,8 @@ const Facility = () => {
 
     const columns = useMemo(
         () => [
-            { 
-                // Header: "ID", accessor: "id" 
+            {
+                // Header: "ID", accessor: "id"
                 Header: "ID",
                 accessor: (row, i) => i + 1,
                 id: "rowIndex",
@@ -122,13 +122,12 @@ const Facility = () => {
                 accessor: "description",
                 Cell: ({ value }) => {
                     const maxLength = 50;
-                    const truncatedText = value.length > maxLength 
-                        ? `${value.slice(0, maxLength)}...` 
-                        : value;
-                    
-                    return (
-                        <span title={value}>{truncatedText}</span>
-                    );
+                    const truncatedText =
+                        value.length > maxLength
+                            ? `${value.slice(0, maxLength)}...`
+                            : value;
+
+                    return <span title={value}>{truncatedText}</span>;
                 },
             },
             {
@@ -151,7 +150,7 @@ const Facility = () => {
                 ),
             },
         ],
-        []
+        [],
     );
 
     const {
@@ -176,7 +175,7 @@ const Facility = () => {
             initialState: { pageIndex: 0, pageSize: 5 },
         },
         useSortBy,
-        usePagination
+        usePagination,
     );
 
     const resetForms = () => {
@@ -203,8 +202,8 @@ const Facility = () => {
                 </div>
 
                 {/* Add Facility Form */}
-                <AddFacilityForm 
-                    showForm={showAddForm} 
+                <AddFacilityForm
+                    showForm={showAddForm}
                     setShowForm={setShowAddForm}
                     handleCreate={handleCreate}
                     onSuccess={resetForms}
@@ -212,7 +211,7 @@ const Facility = () => {
 
                 {/* Edit Facility Form */}
                 <EditFacilityForm
-                    showForm={showEditForm} 
+                    showForm={showEditForm}
                     setShowForm={setShowEditForm}
                     editingFacility={editingFacility}
                     setEditingFacility={setEditingFacility}
@@ -232,7 +231,7 @@ const Facility = () => {
                                     {headerGroup.headers.map((column) => (
                                         <th
                                             {...column.getHeaderProps(
-                                                column.getSortByToggleProps()
+                                                column.getSortByToggleProps(),
                                             )}
                                             className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                                         >
