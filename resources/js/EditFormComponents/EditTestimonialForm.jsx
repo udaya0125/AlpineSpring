@@ -3,12 +3,12 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const EditTestimonialForm = ({ 
-    showForm, 
-    setShowForm, 
-    editingReview, 
-    setEditingReview, 
-    setReloadTrigger 
+const EditTestimonialForm = ({
+    showForm,
+    setShowForm,
+    editingReview,
+    setEditingReview,
+    setReloadTrigger,
 }) => {
     const {
         register,
@@ -40,7 +40,7 @@ const EditTestimonialForm = ({
                     headers: {
                         "Content-Type": "multipart/form-data",
                     },
-                }
+                },
             );
             setReloadTrigger((prev) => !prev);
             return response.data;
@@ -55,7 +55,7 @@ const EditTestimonialForm = ({
         if (!editingReview) return;
 
         const formData = new FormData();
-        
+
         // Append form data
         formData.append("name", data.name);
         formData.append("title", data.title);
@@ -64,12 +64,12 @@ const EditTestimonialForm = ({
         try {
             setSubmitting(true);
             await handleUpdate(formData, editingReview.id);
-            
+
             // Reset form and close
             reset();
             setShowForm(false);
             setEditingReview(null);
-            
+
             // Show success message
             alert("Testimonial updated successfully!");
         } catch (error) {
@@ -131,7 +131,8 @@ const EditTestimonialForm = ({
                                 required: "Name is required",
                                 minLength: {
                                     value: 2,
-                                    message: "Name must be at least 2 characters",
+                                    message:
+                                        "Name must be at least 2 characters",
                                 },
                             })}
                         />
@@ -159,7 +160,8 @@ const EditTestimonialForm = ({
                                 required: "User title is required",
                                 minLength: {
                                     value: 2,
-                                    message: "User type must be at least 2 characters",
+                                    message:
+                                        "User type must be at least 2 characters",
                                 },
                             })}
                         />
@@ -187,11 +189,13 @@ const EditTestimonialForm = ({
                                 required: "Testimonial is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Testimonial must be at least 10 characters",
+                                    message:
+                                        "Testimonial must be at least 10 characters",
                                 },
                                 maxLength: {
                                     value: 500,
-                                    message: "Testimonial must be less than 500 characters",
+                                    message:
+                                        "Testimonial must be less than 500 characters",
                                 },
                             })}
                         />
