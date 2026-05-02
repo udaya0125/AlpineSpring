@@ -2,17 +2,17 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { X, Upload, Image } from "lucide-react";
 
-const EditFacilityForm = ({ 
-    showForm, 
-    setShowForm, 
+const EditFacilityForm = ({
+    showForm,
+    setShowForm,
     editingFacility,
     setEditingFacility,
     handleUpdate,
-    onSuccess 
+    onSuccess,
 }) => {
     const [previewImage, setPreviewImage] = useState(null);
     const [submitting, setSubmitting] = useState(false);
-    
+
     const imgurl = import.meta.env.VITE_IMAGE_PATH;
 
     // React Hook Form initialization
@@ -23,14 +23,14 @@ const EditFacilityForm = ({
         setValue,
         watch,
         reset,
-        trigger
+        trigger,
     } = useForm({
         defaultValues: {
             title: "",
             description: "",
             category: "",
             image: null,
-        }
+        },
     });
 
     // Watch form values
@@ -44,9 +44,13 @@ const EditFacilityForm = ({
             setValue("description", editingFacility.description || "");
             setValue("category", editingFacility.category || "");
             setValue("image", null);
-            
+
             // Set preview to existing image
-            setPreviewImage(editingFacility.image ? `${imgurl}/${editingFacility.image}` : null);
+            setPreviewImage(
+                editingFacility.image
+                    ? `${imgurl}/${editingFacility.image}`
+                    : null,
+            );
         }
     }, [editingFacility, showForm, setValue, imgurl]);
 
@@ -55,7 +59,7 @@ const EditFacilityForm = ({
         const file = e.target.files[0];
         if (file) {
             setValue("image", file);
-            
+
             // Create preview
             const imageUrl = URL.createObjectURL(file);
             setPreviewImage(imageUrl);
@@ -69,12 +73,12 @@ const EditFacilityForm = ({
         }
 
         const formData = new FormData();
-        formData.append('title', data.title);
-        formData.append('description', data.description);
-        formData.append('category', data.category);
-        
+        formData.append("title", data.title);
+        formData.append("description", data.description);
+        formData.append("category", data.category);
+
         if (data.image instanceof File) {
-            formData.append('image', data.image);
+            formData.append("image", data.image);
         }
 
         try {
@@ -97,7 +101,7 @@ const EditFacilityForm = ({
         setPreviewImage(null);
 
         // Clean up preview URL
-        if (previewImage && previewImage.startsWith('blob:')) {
+        if (previewImage && previewImage.startsWith("blob:")) {
             URL.revokeObjectURL(previewImage);
         }
     };
@@ -126,7 +130,11 @@ const EditFacilityForm = ({
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 p-6" noValidate>
+                <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="space-y-6 p-6"
+                    noValidate
+                >
                     {/* Title Field */}
                     <div>
                         <label
@@ -138,24 +146,30 @@ const EditFacilityForm = ({
                         <input
                             type="text"
                             id="title"
-                            {...register("title", { 
+                            {...register("title", {
                                 required: "Title is required",
                                 minLength: {
                                     value: 2,
-                                    message: "Title must be at least 2 characters"
+                                    message:
+                                        "Title must be at least 2 characters",
                                 },
                                 maxLength: {
                                     value: 100,
-                                    message: "Title must be less than 100 characters"
-                                }
+                                    message:
+                                        "Title must be less than 100 characters",
+                                },
                             })}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.title ? "border-red-500" : "border-gray-300"
+                                errors.title
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter facility title"
                         />
                         {errors.title && (
-                            <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.title.message}
+                            </p>
                         )}
                     </div>
 
@@ -170,24 +184,30 @@ const EditFacilityForm = ({
                         <input
                             type="text"
                             id="category"
-                            {...register("category", { 
+                            {...register("category", {
                                 required: "Category is required",
                                 minLength: {
                                     value: 2,
-                                    message: "Category must be at least 2 characters"
+                                    message:
+                                        "Category must be at least 2 characters",
                                 },
                                 maxLength: {
                                     value: 100,
-                                    message: "Category must be less than 100 characters"
-                                }
+                                    message:
+                                        "Category must be less than 100 characters",
+                                },
                             })}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.category ? "border-red-500" : "border-gray-300"
+                                errors.category
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter facility category (e.g., Sports, Accommodation, Dining)"
                         />
                         {errors.category && (
-                            <p className="mt-1 text-sm text-red-600">{errors.category.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.category.message}
+                            </p>
                         )}
                     </div>
 
@@ -202,24 +222,30 @@ const EditFacilityForm = ({
                         <textarea
                             id="description"
                             rows={4}
-                            {...register("description", { 
+                            {...register("description", {
                                 required: "Description is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Description must be at least 10 characters"
+                                    message:
+                                        "Description must be at least 10 characters",
                                 },
                                 maxLength: {
                                     value: 500,
-                                    message: "Description must be less than 500 characters"
-                                }
+                                    message:
+                                        "Description must be less than 500 characters",
+                                },
                             })}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.description ? "border-red-500" : "border-gray-300"
+                                errors.description
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter facility description"
                         />
                         {errors.description && (
-                            <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.description.message}
+                            </p>
                         )}
                     </div>
 
@@ -255,10 +281,12 @@ const EditFacilityForm = ({
                         <p className="text-xs text-gray-500 mt-1">
                             Leave empty to keep current image
                         </p>
-                        
+
                         {/* Image validation error */}
                         {errors.image && (
-                            <p className="mt-1 text-sm text-red-600">{errors.image.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.image.message}
+                            </p>
                         )}
                     </div>
 
@@ -284,7 +312,7 @@ const EditFacilityForm = ({
                     )}
 
                     {/* New Image Preview */}
-                    {previewImage && previewImage.startsWith('blob:') && (
+                    {previewImage && previewImage.startsWith("blob:") && (
                         <div>
                             <h3 className="text-md font-medium text-gray-700 mb-3">
                                 New Image Preview
@@ -318,7 +346,7 @@ const EditFacilityForm = ({
                             className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md transition-colors disabled:opacity-50"
                             disabled={submitting}
                         >
-                            {submitting ? 'Updating...' : 'Update Facility'}
+                            {submitting ? "Updating..." : "Update Facility"}
                         </button>
                     </div>
                 </form>
