@@ -30,10 +30,10 @@ const EditHomeForm = ({
     useEffect(() => {
         if (editingImage && showForm) {
             setCurrentImage(editingImage.image_path);
-            
+
             // Set preview for existing image
             if (editingImage.image_path) {
-                const path = editingImage.image_path.startsWith('/')
+                const path = editingImage.image_path.startsWith("/")
                     ? editingImage.image_path.substring(1)
                     : editingImage.image_path;
                 setPreviewImage(`/storage/${path}`);
@@ -55,7 +55,7 @@ const EditHomeForm = ({
         setEditingImage(null);
         reset();
         // Revoke preview URL to prevent memory leaks
-        if (previewImage && previewImage.startsWith('blob:')) {
+        if (previewImage && previewImage.startsWith("blob:")) {
             URL.revokeObjectURL(previewImage);
         }
     };
@@ -74,9 +74,11 @@ const EditHomeForm = ({
         const formData = new FormData();
 
         // Append CSRF Token
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const csrfToken = document
+            .querySelector('meta[name="csrf-token"]')
+            ?.getAttribute("content");
         if (csrfToken) {
-            formData.append('_token', csrfToken);
+            formData.append("_token", csrfToken);
         }
 
         // Append new image if selected
@@ -146,7 +148,7 @@ const EditHomeForm = ({
     };
 
     const removeSelectedImage = () => {
-        if (previewImage && previewImage.startsWith('blob:')) {
+        if (previewImage && previewImage.startsWith("blob:")) {
             URL.revokeObjectURL(previewImage);
         }
         setPreviewImage(currentImage ? `/storage/${currentImage}` : "");
@@ -181,7 +183,10 @@ const EditHomeForm = ({
                     </button>
                 </div>
 
-                <form onSubmit={rhfHandleSubmit(onSubmit)} className="space-y-6 p-6">
+                <form
+                    onSubmit={rhfHandleSubmit(onSubmit)}
+                    className="space-y-6 p-6"
+                >
                     {/* Current Image Preview */}
                     {currentImage && (
                         <div>
@@ -208,7 +213,10 @@ const EditHomeForm = ({
                             {...register("image")}
                             onChange={handleImageChange}
                         />
-                        <label htmlFor="edit-home-image" className="cursor-pointer">
+                        <label
+                            htmlFor="edit-home-image"
+                            className="cursor-pointer"
+                        >
                             <Upload className="mx-auto h-12 w-12 text-gray-400 mb-3" />
                             <p className="text-sm text-gray-600 mb-1">
                                 <span className="font-medium text-indigo-600">
@@ -217,7 +225,8 @@ const EditHomeForm = ({
                                 or drag and drop
                             </p>
                             <p className="text-xs text-gray-500">
-                                PNG, JPG, GIF up to 2MB (Leave empty to keep current image)
+                                PNG, JPG, GIF up to 2MB (Leave empty to keep
+                                current image)
                             </p>
                         </label>
                         {errors.image && (
@@ -228,7 +237,7 @@ const EditHomeForm = ({
                     </div>
 
                     {/* New Image Preview */}
-                    {previewImage && previewImage.startsWith('blob:') && (
+                    {previewImage && previewImage.startsWith("blob:") && (
                         <div>
                             <h3 className="text-md font-medium text-gray-700 mb-3">
                                 New Image Preview
