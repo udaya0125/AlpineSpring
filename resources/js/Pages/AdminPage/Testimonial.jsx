@@ -37,7 +37,9 @@ const Testimonial = () => {
 
     // handleDelete
     const handleDelete = async (id) => {
-        if (window.confirm("Are you sure you want to delete this testimonial?")) {
+        if (
+            window.confirm("Are you sure you want to delete this testimonial?")
+        ) {
             try {
                 await axios.delete(route("ourtest.destroy", { id: id }));
                 setReloadTrigger((prev) => !prev);
@@ -56,25 +58,22 @@ const Testimonial = () => {
 
     const columns = useMemo(
         () => [
-            { 
+            {
                 // Header: "Id", accessor: "id"
                 Header: "ID",
                 accessor: (row, i) => i + 1,
                 id: "rowIndex",
                 width: 60,
-             },
+            },
             { Header: "Name", accessor: "name" },
-            { 
-                Header: "Description", 
+            {
+                Header: "Description",
                 accessor: "description",
                 Cell: ({ value }) => {
-                    const truncatedDescription = value.length > 50 
-                        ? value.slice(0, 50) + '...' 
-                        : value;
-                    return (
-                        <span title={value}>{truncatedDescription}</span>
-                    );
-                }
+                    const truncatedDescription =
+                        value.length > 50 ? value.slice(0, 50) + "..." : value;
+                    return <span title={value}>{truncatedDescription}</span>;
+                },
             },
             { Header: "Title", accessor: "title" },
             {
@@ -99,7 +98,7 @@ const Testimonial = () => {
                 ),
             },
         ],
-        []
+        [],
     );
 
     const {
@@ -124,7 +123,7 @@ const Testimonial = () => {
             initialState: { pageIndex: 0, pageSize: 5 },
         },
         useSortBy,
-        usePagination
+        usePagination,
     );
 
     return (
@@ -145,15 +144,15 @@ const Testimonial = () => {
                 </div>
 
                 {/* Add Form */}
-                <AddTestimonialForm 
-                    showForm={showAddForm} 
+                <AddTestimonialForm
+                    showForm={showAddForm}
                     setShowForm={setShowAddForm}
                     setReloadTrigger={setReloadTrigger}
                 />
 
                 {/* Edit Form */}
-                <EditTestimonialForm 
-                    showForm={showEditForm} 
+                <EditTestimonialForm
+                    showForm={showEditForm}
                     setShowForm={setShowEditForm}
                     editingReview={editingReview}
                     setEditingReview={setEditingReview}
@@ -172,7 +171,7 @@ const Testimonial = () => {
                                     {headerGroup.headers.map((column) => (
                                         <th
                                             {...column.getHeaderProps(
-                                                column.getSortByToggleProps()
+                                                column.getSortByToggleProps(),
                                             )}
                                             className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                                         >
