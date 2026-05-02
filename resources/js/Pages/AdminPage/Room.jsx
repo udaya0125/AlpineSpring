@@ -12,7 +12,7 @@ import {
     Eye,
     X,
     ChevronLeft as LeftIcon,
-    ChevronRight as RightIcon
+    ChevronRight as RightIcon,
 } from "lucide-react";
 import AdminWrapper from "@/AdminComponents/AdminWrapper";
 import AddRoomForm from "@/AddFormComponents/AddRoomForm";
@@ -26,9 +26,8 @@ const Room = () => {
     const [showAddForm, setShowAddForm] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
 
-
     const imgurl = import.meta.env.VITE_IMAGE_PATH;
-    
+
     // State for image viewer
     const [showImageModal, setShowImageModal] = useState(false);
     const [selectedRoom, setSelectedRoom] = useState(null);
@@ -53,7 +52,7 @@ const Room = () => {
         if (!confirm("Are you sure you want to delete this room?")) {
             return;
         }
-        
+
         try {
             await axios.delete(route("ourroom.destroy", { id }));
             setReloadTrigger((prev) => !prev);
@@ -85,8 +84,8 @@ const Room = () => {
     // Navigate to next image
     const nextImage = () => {
         if (selectedRoom && selectedRoom.images) {
-            setCurrentImageIndex((prev) => 
-                prev === selectedRoom.images.length - 1 ? 0 : prev + 1
+            setCurrentImageIndex((prev) =>
+                prev === selectedRoom.images.length - 1 ? 0 : prev + 1,
             );
         }
     };
@@ -94,8 +93,8 @@ const Room = () => {
     // Navigate to previous image
     const prevImage = () => {
         if (selectedRoom && selectedRoom.images) {
-            setCurrentImageIndex((prev) => 
-                prev === 0 ? selectedRoom.images.length - 1 : prev - 1
+            setCurrentImageIndex((prev) =>
+                prev === 0 ? selectedRoom.images.length - 1 : prev - 1,
             );
         }
     };
@@ -118,7 +117,7 @@ const Room = () => {
                     headers: {
                         "Content-Type": "multipart/form-data",
                     },
-                }
+                },
             );
             setReloadTrigger((prev) => !prev);
             return response.data;
@@ -129,35 +128,34 @@ const Room = () => {
     };
 
     // Handle image deletion
-const handleDeleteImage = async (roomId, imageId) => {
-    if (!confirm("Are you sure you want to delete this image?")) {
-        return;
-    }
-
-    try {
-        await axios.delete(route("ourrooms.destroyImage", { id: imageId }));
-
-        setReloadTrigger((prev) => !prev);
-
-        // Update selected room if it's currently being viewed
-        if (selectedRoom && selectedRoom.id === roomId) {
-            setSelectedRoom((prev) => ({
-                ...prev,
-                images: prev.images.filter((img) => img.id !== imageId),
-            }));
+    const handleDeleteImage = async (roomId, imageId) => {
+        if (!confirm("Are you sure you want to delete this image?")) {
+            return;
         }
-    } catch (error) {
-        console.error("Image delete error", error);
-        alert("Error deleting image");
-    }
-};
 
+        try {
+            await axios.delete(route("ourrooms.destroyImage", { id: imageId }));
+
+            setReloadTrigger((prev) => !prev);
+
+            // Update selected room if it's currently being viewed
+            if (selectedRoom && selectedRoom.id === roomId) {
+                setSelectedRoom((prev) => ({
+                    ...prev,
+                    images: prev.images.filter((img) => img.id !== imageId),
+                }));
+            }
+        } catch (error) {
+            console.error("Image delete error", error);
+            alert("Error deleting image");
+        }
+    };
 
     // Define columns
     const columns = useMemo(
         () => [
-            { 
-                // Header: "ID", 
+            {
+                // Header: "ID",
                 // accessor: "id",
                 // width: 50
                 Header: "ID",
@@ -165,13 +163,13 @@ const handleDeleteImage = async (roomId, imageId) => {
                 id: "rowIndex",
                 width: 60,
             },
-            { 
-                Header: "Room No", 
-                accessor: "room_no" 
+            {
+                Header: "Room No",
+                accessor: "room_no",
             },
-            { 
-                Header: "Title", 
-                accessor: "title" 
+            {
+                Header: "Title",
+                accessor: "title",
             },
             {
                 Header: "Description",
@@ -211,7 +209,7 @@ const handleDeleteImage = async (roomId, imageId) => {
                 ),
             },
         ],
-        []
+        [],
     );
 
     // React Table setup
@@ -237,19 +235,25 @@ const handleDeleteImage = async (roomId, imageId) => {
             initialState: { pageIndex: 0, pageSize: 5 },
         },
         useSortBy,
-        usePagination
+        usePagination,
     );
 
     // Get current image URL
     const getCurrentImageUrl = () => {
-        if (!selectedRoom || !selectedRoom.images || selectedRoom.images.length === 0) {
+        if (
+            !selectedRoom ||
+            !selectedRoom.images ||
+            selectedRoom.images.length === 0
+        ) {
             return null;
         }
-        
+
         const imagePath = selectedRoom.images[currentImageIndex]?.image_path;
         if (!imagePath) return null;
-        
-        return imagePath.startsWith("http") ? imagePath : `${imgurl}/${imagePath}`;
+
+        return imagePath.startsWith("http")
+            ? imagePath
+            : `${imgurl}/${imagePath}`;
     };
 
     return (
@@ -294,7 +298,8 @@ const handleDeleteImage = async (roomId, imageId) => {
                             {/* Modal Header */}
                             <div className="flex items-center justify-between p-4 border-b">
                                 <h3 className="text-lg font-semibold text-gray-800">
-                                    {selectedRoom.title} (Room {selectedRoom.room_no})
+                                    {selectedRoom.title} (Room{" "}
+                                    {selectedRoom.room_no})
                                 </h3>
                                 <button
                                     onClick={closeImageModal}
@@ -306,7 +311,8 @@ const handleDeleteImage = async (roomId, imageId) => {
 
                             {/* Image Display */}
                             <div className="relative p-6">
-                                {selectedRoom.images && selectedRoom.images.length > 0 ? (
+                                {selectedRoom.images &&
+                                selectedRoom.images.length > 0 ? (
                                     <>
                                         {/* Main Image */}
                                         <div className="flex justify-center mb-4">
@@ -316,21 +322,26 @@ const handleDeleteImage = async (roomId, imageId) => {
                                                     alt={`Room ${selectedRoom.room_no} - Image ${currentImageIndex + 1}`}
                                                     className="max-h-96 max-w-full object-contain rounded-lg"
                                                 />
-                                                
+
                                                 {/* Navigation Arrows */}
-                                                {selectedRoom.images.length > 1 && (
+                                                {selectedRoom.images.length >
+                                                    1 && (
                                                     <>
                                                         <button
                                                             onClick={prevImage}
                                                             className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-70 transition-all"
                                                         >
-                                                            <LeftIcon size={24} />
+                                                            <LeftIcon
+                                                                size={24}
+                                                            />
                                                         </button>
                                                         <button
                                                             onClick={nextImage}
                                                             className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full hover:bg-opacity-70 transition-all"
                                                         >
-                                                            <RightIcon size={24} />
+                                                            <RightIcon
+                                                                size={24}
+                                                            />
                                                         </button>
                                                     </>
                                                 )}
@@ -340,13 +351,18 @@ const handleDeleteImage = async (roomId, imageId) => {
                                         {/* Image Counter and Delete Button */}
                                         <div className="flex justify-between items-center mb-4">
                                             <div className="text-center text-gray-600">
-                                                Image {currentImageIndex + 1} of {selectedRoom.images.length}
+                                                Image {currentImageIndex + 1} of{" "}
+                                                {selectedRoom.images.length}
                                             </div>
                                             <button
-                                                onClick={() => handleDeleteImage(
-                                                    selectedRoom.id, 
-                                                    selectedRoom.images[currentImageIndex].id
-                                                )}
+                                                onClick={() =>
+                                                    handleDeleteImage(
+                                                        selectedRoom.id,
+                                                        selectedRoom.images[
+                                                            currentImageIndex
+                                                        ].id,
+                                                    )
+                                                }
                                                 className="text-red-600 hover:text-red-800 transition-colors flex items-center gap-1"
                                             >
                                                 <Trash2 size={16} />
@@ -357,31 +373,45 @@ const handleDeleteImage = async (roomId, imageId) => {
                                         {/* Thumbnail Gallery */}
                                         {selectedRoom.images.length > 1 && (
                                             <div className="flex justify-center space-x-2 overflow-x-auto py-2">
-                                                {selectedRoom.images.map((image, index) => (
-                                                    <button
-                                                        key={image.id}
-                                                        onClick={() => setCurrentImageIndex(index)}
-                                                        className={`flex-shrink-0 w-16 h-16 border-2 rounded-lg overflow-hidden transition-all ${
-                                                            index === currentImageIndex 
-                                                                ? 'border-blue-500 shadow-md' 
-                                                                : 'border-gray-300 hover:border-gray-400'
-                                                        }`}
-                                                    >
-                                                        <img
-                                                            src={image.image_path.startsWith("http") 
-                                                                ? image.image_path 
-                                                                : `${imgurl}/${image.image_path}`}
-                                                            alt={`Thumbnail ${index + 1}`}
-                                                            className="w-full h-full object-cover"
-                                                        />
-                                                    </button>
-                                                ))}
+                                                {selectedRoom.images.map(
+                                                    (image, index) => (
+                                                        <button
+                                                            key={image.id}
+                                                            onClick={() =>
+                                                                setCurrentImageIndex(
+                                                                    index,
+                                                                )
+                                                            }
+                                                            className={`flex-shrink-0 w-16 h-16 border-2 rounded-lg overflow-hidden transition-all ${
+                                                                index ===
+                                                                currentImageIndex
+                                                                    ? "border-blue-500 shadow-md"
+                                                                    : "border-gray-300 hover:border-gray-400"
+                                                            }`}
+                                                        >
+                                                            <img
+                                                                src={
+                                                                    image.image_path.startsWith(
+                                                                        "http",
+                                                                    )
+                                                                        ? image.image_path
+                                                                        : `${imgurl}/${image.image_path}`
+                                                                }
+                                                                alt={`Thumbnail ${index + 1}`}
+                                                                className="w-full h-full object-cover"
+                                                            />
+                                                        </button>
+                                                    ),
+                                                )}
                                             </div>
                                         )}
                                     </>
                                 ) : (
                                     <div className="text-center py-8 text-gray-500">
-                                        <ImageIcon size={48} className="mx-auto mb-4 text-gray-300" />
+                                        <ImageIcon
+                                            size={48}
+                                            className="mx-auto mb-4 text-gray-300"
+                                        />
                                         <p>No images available for this room</p>
                                     </div>
                                 )}
@@ -402,7 +432,7 @@ const handleDeleteImage = async (roomId, imageId) => {
                                     {headerGroup.headers.map((column) => (
                                         <th
                                             {...column.getHeaderProps(
-                                                column.getSortByToggleProps()
+                                                column.getSortByToggleProps(),
                                             )}
                                             className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider"
                                         >
@@ -410,9 +440,15 @@ const handleDeleteImage = async (roomId, imageId) => {
                                                 {column.render("Header")}
                                                 {column.isSorted ? (
                                                     column.isSortedDesc ? (
-                                                        <ChevronDown size={16} className="ml-1" />
+                                                        <ChevronDown
+                                                            size={16}
+                                                            className="ml-1"
+                                                        />
                                                     ) : (
-                                                        <ChevronUp size={16} className="ml-1" />
+                                                        <ChevronUp
+                                                            size={16}
+                                                            className="ml-1"
+                                                        />
                                                     )
                                                 ) : null}
                                             </div>
@@ -464,7 +500,9 @@ const handleDeleteImage = async (roomId, imageId) => {
                         <span className="text-sm text-gray-700 mr-2">Show</span>
                         <select
                             value={pageSize}
-                            onChange={(e) => setPageSize(Number(e.target.value))}
+                            onChange={(e) =>
+                                setPageSize(Number(e.target.value))
+                            }
                             className="border border-gray-300 rounded-md px-2 py-1 text-sm"
                         >
                             {[5, 10, 20].map((size) => (
@@ -473,7 +511,9 @@ const handleDeleteImage = async (roomId, imageId) => {
                                 </option>
                             ))}
                         </select>
-                        <span className="text-sm text-gray-700 ml-2">entries</span>
+                        <span className="text-sm text-gray-700 ml-2">
+                            entries
+                        </span>
                     </div>
 
                     <div className="flex items-center space-x-2 mt-2 md:mt-0">
@@ -500,7 +540,8 @@ const handleDeleteImage = async (roomId, imageId) => {
                             Previous
                         </button>
                         <span className="text-sm text-gray-700">
-                            Page <strong>{pageIndex + 1}</strong> of <strong>{pageOptions.length}</strong>
+                            Page <strong>{pageIndex + 1}</strong> of{" "}
+                            <strong>{pageOptions.length}</strong>
                         </span>
                         <button
                             onClick={() => nextPage()}
