@@ -16,7 +16,7 @@ const EditRoomForm = ({
     const [existingImages, setExistingImages] = useState([]);
     const [newImages, setNewImages] = useState([]);
     const [submitting, setSubmitting] = useState(false);
-    
+
     const imgurl = import.meta.env.VITE_IMAGE_PATH;
 
     // React Hook Form setup
@@ -26,14 +26,14 @@ const EditRoomForm = ({
         formState: { errors },
         reset,
         setValue,
-        watch
+        watch,
     } = useForm({
         defaultValues: {
             title: "",
             description: "",
             room_no: "",
-            images: []
-        }
+            images: [],
+        },
     });
 
     // Watch form values
@@ -61,7 +61,7 @@ const EditRoomForm = ({
                 setExistingImages([]);
                 setPreviewImages([]);
             }
-            
+
             // Clear any existing new images when switching rooms
             setNewImages([]);
         }
@@ -78,14 +78,14 @@ const EditRoomForm = ({
 
             // Update new images state (array of files)
             setNewImages((prev) => [...prev, ...files]);
-            
+
             // Update preview images (array of objects with metadata)
             setPreviewImages((prev) => [...prev, ...newImagePreviews]);
-            
+
             // Also update react-hook-form images field
             setValue("images", [...formValues.images, ...files]);
         }
-        
+
         // Reset file input to allow selecting same files again
         e.target.value = "";
     };
@@ -97,8 +97,12 @@ const EditRoomForm = ({
             // Delete from server
             handleDeleteImage(editingRoom.id, imageToDelete.id)
                 .then(() => {
-                    setPreviewImages((prev) => prev.filter((_, i) => i !== index));
-                    setExistingImages((prev) => prev.filter((img) => img.id !== imageToDelete.id));
+                    setPreviewImages((prev) =>
+                        prev.filter((_, i) => i !== index),
+                    );
+                    setExistingImages((prev) =>
+                        prev.filter((img) => img.id !== imageToDelete.id),
+                    );
                 })
                 .catch((error) => {
                     console.error("Error deleting image:", error);
@@ -118,11 +122,13 @@ const EditRoomForm = ({
             const newImageIndex = previewImages
                 .slice(0, index)
                 .filter((img) => !img.isExisting).length;
-            
+
             setNewImages((prev) => prev.filter((_, i) => i !== newImageIndex));
-            
+
             // Remove from react-hook-form images field
-            const updatedImages = formValues.images.filter((_, i) => i !== newImageIndex);
+            const updatedImages = formValues.images.filter(
+                (_, i) => i !== newImageIndex,
+            );
             setValue("images", updatedImages);
         }
     };
@@ -160,7 +166,6 @@ const EditRoomForm = ({
 
             // Trigger reload to refresh the room list
             setReloadTrigger((prev) => !prev);
-
         } catch (error) {
             console.error("Error updating room:", error);
             alert("Failed to update room. Please try again.");
@@ -179,10 +184,10 @@ const EditRoomForm = ({
         }
 
         const formData = new FormData();
-        
+
         // Add room_id to the form data (required by backend)
         formData.append("room_id", editingRoom.id);
-        
+
         // Add all new images
         newImages.forEach((image) => {
             formData.append("images[]", image);
@@ -201,19 +206,22 @@ const EditRoomForm = ({
             // Clean up blob URLs for new images
             newImages.forEach((image, index) => {
                 const correspondingPreview = previewImages.find(
-                    (preview, i) => !preview.isExisting && i === index
+                    (preview, i) => !preview.isExisting && i === index,
                 );
-                if (correspondingPreview && correspondingPreview.url.startsWith("blob:")) {
+                if (
+                    correspondingPreview &&
+                    correspondingPreview.url.startsWith("blob:")
+                ) {
                     URL.revokeObjectURL(correspondingPreview.url);
                 }
             });
 
             // Clear only new images, keep existing ones
             setNewImages([]);
-            
+
             // Update preview images to only show existing ones (new ones are now on server)
             setPreviewImages(existingImages);
-            
+
             // Clear react-hook-form images field
             setValue("images", []);
 
@@ -221,7 +229,9 @@ const EditRoomForm = ({
         } catch (error) {
             console.error("Error saving images:", error);
             if (error.response && error.response.data.errors) {
-                alert(`Failed to save images: ${Object.values(error.response.data.errors).join(', ')}`);
+                alert(
+                    `Failed to save images: ${Object.values(error.response.data.errors).join(", ")}`,
+                );
             } else {
                 alert("Failed to save images. Please try again.");
             }
@@ -237,7 +247,7 @@ const EditRoomForm = ({
                 URL.revokeObjectURL(image.url);
             }
         });
-        
+
         setPreviewImages([]);
         setExistingImages([]);
         setNewImages([]);
@@ -275,7 +285,10 @@ const EditRoomForm = ({
                 </div>
 
                 {/* Room Details Form */}
-                <form onSubmit={rhfHandleSubmit(onSubmitRoomDetails)} className="space-y-6 p-6">
+                <form
+                    onSubmit={rhfHandleSubmit(onSubmitRoomDetails)}
+                    className="space-y-6 p-6"
+                >
                     {/* Room Number */}
                     <div>
                         <label
@@ -288,19 +301,23 @@ const EditRoomForm = ({
                             type="text"
                             id="room_no"
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.room_no ? 'border-red-500' : 'border-gray-300'
+                                errors.room_no
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter room number"
-                            {...register("room_no", { 
+                            {...register("room_no", {
                                 required: "Room number is required",
                                 minLength: {
                                     value: 1,
-                                    message: "Room number is required"
-                                }
+                                    message: "Room number is required",
+                                },
                             })}
                         />
                         {errors.room_no && (
-                            <p className="mt-1 text-sm text-red-600">{errors.room_no.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.room_no.message}
+                            </p>
                         )}
                     </div>
 
@@ -316,19 +333,24 @@ const EditRoomForm = ({
                             type="text"
                             id="title"
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.title ? 'border-red-500' : 'border-gray-300'
+                                errors.title
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter room title"
-                            {...register("title", { 
+                            {...register("title", {
                                 required: "Title is required",
                                 minLength: {
                                     value: 3,
-                                    message: "Title must be at least 3 characters long"
-                                }
+                                    message:
+                                        "Title must be at least 3 characters long",
+                                },
                             })}
                         />
                         {errors.title && (
-                            <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.title.message}
+                            </p>
                         )}
                     </div>
 
@@ -344,19 +366,24 @@ const EditRoomForm = ({
                             id="description"
                             rows={4}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.description ? 'border-red-500' : 'border-gray-300'
+                                errors.description
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter room description"
-                            {...register("description", { 
+                            {...register("description", {
                                 required: "Description is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Description must be at least 10 characters long"
-                                }
+                                    message:
+                                        "Description must be at least 10 characters long",
+                                },
                             })}
                         />
                         {errors.description && (
-                            <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.description.message}
+                            </p>
                         )}
                     </div>
 
@@ -407,11 +434,12 @@ const EditRoomForm = ({
                                     or drag and drop
                                 </p>
                                 <p className="text-xs text-gray-500">
-                                    PNG, JPG, GIF up to 2MB each (Multiple files allowed)
+                                    PNG, JPG, GIF up to 2MB each (Multiple files
+                                    allowed)
                                 </p>
                             </label>
                         </div>
-                        
+
                         {/* Show count of new images ready to upload */}
                         {newImages.length > 0 && (
                             <p className="text-sm text-green-600 mt-2">
@@ -427,7 +455,8 @@ const EditRoomForm = ({
                                 Current Images ({previewImages.length})
                                 {existingImages.length > 0 && (
                                     <span className="text-sm text-gray-500 ml-2">
-                                        ({existingImages.length} existing, {newImages.length} new)
+                                        ({existingImages.length} existing,{" "}
+                                        {newImages.length} new)
                                     </span>
                                 )}
                             </h3>
@@ -444,7 +473,9 @@ const EditRoomForm = ({
                                         </div>
                                         <button
                                             type="button"
-                                            onClick={() => handleDeletePreviewImage(index)}
+                                            onClick={() =>
+                                                handleDeletePreviewImage(index)
+                                            }
                                             className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600"
                                             title={
                                                 image.isExisting
@@ -480,7 +511,9 @@ const EditRoomForm = ({
                             disabled={submitting || newImages.length === 0}
                             className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-300 rounded-md transition-colors disabled:cursor-not-allowed"
                         >
-                            {submitting ? "Uploading..." : `Upload ${newImages.length} Image(s)`}
+                            {submitting
+                                ? "Uploading..."
+                                : `Upload ${newImages.length} Image(s)`}
                         </button>
                     </div>
                 </form>
