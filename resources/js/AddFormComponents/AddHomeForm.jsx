@@ -3,12 +3,7 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const AddHomeForm = ({
-    showForm,
-    setShowForm,
-    onSuccess,
-    onClose,
-}) => {
+const AddHomeForm = ({ showForm, setShowForm, onSuccess, onClose }) => {
     const [previewImages, setPreviewImages] = useState([]);
     const [selectedFiles, setSelectedFiles] = useState([]);
     const [submitting, setSubmitting] = useState(false);
@@ -61,9 +56,11 @@ const AddHomeForm = ({
         const formData = new FormData();
 
         // Append CSRF Token
-        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const csrfToken = document
+            .querySelector('meta[name="csrf-token"]')
+            ?.getAttribute("content");
         if (csrfToken) {
-            formData.append('_token', csrfToken);
+            formData.append("_token", csrfToken);
         }
 
         // Append multiple images
@@ -74,7 +71,7 @@ const AddHomeForm = ({
         try {
             setSubmitting(true);
             await handleCreate(formData);
-            
+
             // Notify parent component of success
             onSuccess();
             resetForm();
@@ -124,7 +121,9 @@ const AddHomeForm = ({
         }
 
         if (validFiles.length > 0) {
-            const previewUrls = validFiles.map((file) => URL.createObjectURL(file));
+            const previewUrls = validFiles.map((file) =>
+                URL.createObjectURL(file),
+            );
             setPreviewImages(previewUrls);
             setSelectedFiles(validFiles);
 
@@ -170,7 +169,10 @@ const AddHomeForm = ({
                     </button>
                 </div>
 
-                <form onSubmit={rhfHandleSubmit(onSubmit)} className="space-y-6 p-6">
+                <form
+                    onSubmit={rhfHandleSubmit(onSubmit)}
+                    className="space-y-6 p-6"
+                >
                     <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-400 transition-colors">
                         <input
                             type="file"
@@ -190,7 +192,8 @@ const AddHomeForm = ({
                                 or drag and drop
                             </p>
                             <p className="text-xs text-gray-500">
-                                PNG, JPG, GIF up to 2MB (Multiple images allowed)
+                                PNG, JPG, GIF up to 2MB (Multiple images
+                                allowed)
                             </p>
                         </label>
                         {errors.images && (
