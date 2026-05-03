@@ -3,11 +3,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const AddRoomForm = ({
-    showForm,
-    setShowForm,
-    setReloadTrigger,
-}) => {
+const AddRoomForm = ({ showForm, setShowForm, setReloadTrigger }) => {
     const [previewImages, setPreviewImages] = useState([]);
     const [submitting, setSubmitting] = useState(false);
 
@@ -24,7 +20,7 @@ const AddRoomForm = ({
             description: "",
             room_no: "",
             images: [],
-        }
+        },
     });
 
     // Watch form values
@@ -39,12 +35,12 @@ const AddRoomForm = ({
     // Handle file input changes
     const handleFileChange = (e) => {
         const files = Array.from(e.target.files);
-        
+
         if (files.length > 0) {
-            const newImages = files.map(file => ({
+            const newImages = files.map((file) => ({
                 file,
                 url: URL.createObjectURL(file),
-                isExisting: false
+                isExisting: false,
             }));
 
             // Update form value
@@ -59,18 +55,21 @@ const AddRoomForm = ({
     // Handle image deletion from preview
     const handleDeletePreviewImage = (index) => {
         const imageToDelete = previewImages[index];
-        
+
         // Clean up blob URL
-        if (imageToDelete.url.startsWith('blob:')) {
+        if (imageToDelete.url.startsWith("blob:")) {
             URL.revokeObjectURL(imageToDelete.url);
         }
-        
+
         // Update preview
-        setPreviewImages(prev => prev.filter((_, i) => i !== index));
-        
+        setPreviewImages((prev) => prev.filter((_, i) => i !== index));
+
         // Update form value
         const currentImages = formValues.images || [];
-        setValue("images", currentImages.filter((_, i) => i !== index));
+        setValue(
+            "images",
+            currentImages.filter((_, i) => i !== index),
+        );
     };
 
     // Submit Form
@@ -156,7 +155,10 @@ const AddRoomForm = ({
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 p-6">
+                <form
+                    onSubmit={handleSubmit(onSubmit)}
+                    className="space-y-6 p-6"
+                >
                     {/* Room Number */}
                     <div>
                         <label
@@ -172,17 +174,21 @@ const AddRoomForm = ({
                                 required: "Room number is required",
                                 minLength: {
                                     value: 1,
-                                    message: "Room number is required"
-                                }
+                                    message: "Room number is required",
+                                },
                             })}
                             onChange={handleChange}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.room_no ? "border-red-500" : "border-gray-300"
+                                errors.room_no
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter room number"
                         />
                         {errors.room_no && (
-                            <p className="mt-1 text-sm text-red-600">{errors.room_no.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.room_no.message}
+                            </p>
                         )}
                     </div>
 
@@ -201,17 +207,22 @@ const AddRoomForm = ({
                                 required: "Title is required",
                                 minLength: {
                                     value: 3,
-                                    message: "Title must be at least 3 characters long"
-                                }
+                                    message:
+                                        "Title must be at least 3 characters long",
+                                },
                             })}
                             onChange={handleChange}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.title ? "border-red-500" : "border-gray-300"
+                                errors.title
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter room title"
                         />
                         {errors.title && (
-                            <p className="mt-1 text-sm text-red-600">{errors.title.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.title.message}
+                            </p>
                         )}
                     </div>
 
@@ -229,18 +240,23 @@ const AddRoomForm = ({
                                 required: "Description is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Description must be at least 10 characters long"
-                                }
+                                    message:
+                                        "Description must be at least 10 characters long",
+                                },
                             })}
                             onChange={handleChange}
                             rows={4}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.description ? "border-red-500" : "border-gray-300"
+                                errors.description
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter room description"
                         />
                         {errors.description && (
-                            <p className="mt-1 text-sm text-red-600">{errors.description.message}</p>
+                            <p className="mt-1 text-sm text-red-600">
+                                {errors.description.message}
+                            </p>
                         )}
                     </div>
 
@@ -258,7 +274,10 @@ const AddRoomForm = ({
                                 className="hidden"
                                 onChange={handleFileChange}
                             />
-                            <label htmlFor="room-images" className="cursor-pointer block">
+                            <label
+                                htmlFor="room-images"
+                                className="cursor-pointer block"
+                            >
                                 <Upload className="mx-auto h-12 w-12 text-gray-400 mb-3" />
                                 <p className="text-sm text-gray-600 mb-1">
                                     <span className="font-medium text-indigo-600">
@@ -267,7 +286,8 @@ const AddRoomForm = ({
                                     or drag and drop
                                 </p>
                                 <p className="text-xs text-gray-500">
-                                    PNG, JPG, GIF up to 2MB each (Multiple files allowed)
+                                    PNG, JPG, GIF up to 2MB each (Multiple files
+                                    allowed)
                                 </p>
                             </label>
                         </div>
@@ -292,7 +312,9 @@ const AddRoomForm = ({
                                         </div>
                                         <button
                                             type="button"
-                                            onClick={() => handleDeletePreviewImage(index)}
+                                            onClick={() =>
+                                                handleDeletePreviewImage(index)
+                                            }
                                             className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600"
                                             title="Remove preview"
                                         >
