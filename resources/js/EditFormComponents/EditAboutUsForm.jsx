@@ -3,13 +3,13 @@ import React, { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const EditAboutUsForm = ({ 
-    showForm, 
-    setShowForm, 
-    editingAboutus, 
-    setEditingAboutus, 
+const EditAboutUsForm = ({
+    showForm,
+    setShowForm,
+    editingAboutus,
+    setEditingAboutus,
     setReloadTrigger,
-    onClose 
+    onClose,
 }) => {
     const [previewImage, setPreviewImage] = useState(null);
     const [submitting, setSubmitting] = useState(false);
@@ -24,14 +24,14 @@ const EditAboutUsForm = ({
         reset,
         setValue,
         watch,
-        trigger
+        trigger,
     } = useForm({
         mode: "onChange",
         defaultValues: {
             title: "",
             description: "",
-            image: null
-        }
+            image: null,
+        },
     });
 
     // Watch form values to update local state
@@ -44,7 +44,7 @@ const EditAboutUsForm = ({
             setValue("title", editingAboutus.title || "");
             setValue("description", editingAboutus.description || "");
             setImageFile(null);
-            
+
             // Set preview image if exists
             if (editingAboutus.image) {
                 setPreviewImage(`${imgurl}/${editingAboutus.image}`);
@@ -65,7 +65,7 @@ const EditAboutUsForm = ({
                     headers: {
                         "Content-Type": "multipart/form-data",
                     },
-                }
+                },
             );
             setReloadTrigger((prev) => !prev);
         } catch (error) {
@@ -79,7 +79,7 @@ const EditAboutUsForm = ({
         const file = e.target.files[0];
         if (file) {
             setImageFile(file);
-            
+
             // Create preview
             const imageUrl = URL.createObjectURL(file);
             setPreviewImage(imageUrl);
@@ -91,11 +91,11 @@ const EditAboutUsForm = ({
         if (!editingAboutus) return;
 
         const formDataToSend = new FormData();
-        
+
         // Append form data
         formDataToSend.append("title", data.title);
         formDataToSend.append("description", data.description);
-        
+
         // Append image if exists
         if (imageFile instanceof File) {
             formDataToSend.append("image", imageFile);
@@ -124,7 +124,7 @@ const EditAboutUsForm = ({
         onClose();
 
         // Revoke object URL to avoid memory leaks
-        if (previewImage && previewImage.startsWith('blob:')) {
+        if (previewImage && previewImage.startsWith("blob:")) {
             URL.revokeObjectURL(previewImage);
         }
     };
@@ -165,19 +165,23 @@ const EditAboutUsForm = ({
                         <input
                             type="text"
                             id="title"
-                            {...register("title", { 
+                            {...register("title", {
                                 required: "Title is required",
                                 minLength: {
                                     value: 2,
-                                    message: "Title must be at least 2 characters long"
+                                    message:
+                                        "Title must be at least 2 characters long",
                                 },
                                 maxLength: {
                                     value: 255,
-                                    message: "Title must be less than 255 characters"
-                                }
+                                    message:
+                                        "Title must be less than 255 characters",
+                                },
                             })}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.title ? "border-red-500" : "border-gray-300"
+                                errors.title
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter title"
                         />
@@ -199,19 +203,23 @@ const EditAboutUsForm = ({
                         <textarea
                             id="description"
                             rows={4}
-                            {...register("description", { 
+                            {...register("description", {
                                 required: "Description is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Description must be at least 10 characters long"
+                                    message:
+                                        "Description must be at least 10 characters long",
                                 },
                                 maxLength: {
                                     value: 2000,
-                                    message: "Description must be less than 2000 characters"
-                                }
+                                    message:
+                                        "Description must be less than 2000 characters",
+                                },
                             })}
                             className={`block w-full px-3 py-2 border rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 ${
-                                errors.description ? "border-red-500" : "border-gray-300"
+                                errors.description
+                                    ? "border-red-500"
+                                    : "border-gray-300"
                             }`}
                             placeholder="Enter description"
                         />
@@ -251,7 +259,9 @@ const EditAboutUsForm = ({
                     {previewImage && (
                         <div>
                             <h3 className="text-md font-medium text-gray-700 mb-3">
-                                {imageFile instanceof File ? "New Image Preview" : "Current Image"}
+                                {imageFile instanceof File
+                                    ? "New Image Preview"
+                                    : "Current Image"}
                             </h3>
                             <div className="flex justify-center">
                                 <div className="relative group">
