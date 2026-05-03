@@ -12,9 +12,9 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\ActivityLogsController;
 
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    })->middleware('auth:sanctum');
 
 
 // Room Slug
