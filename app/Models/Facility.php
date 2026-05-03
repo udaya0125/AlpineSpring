@@ -9,6 +9,5 @@ class Facility extends Model
     //
     protected $fillable = [
         'title','description', 'category' ,'image'
-
     ];
 }
