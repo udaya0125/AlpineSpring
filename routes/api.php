@@ -17,8 +17,8 @@ use App\Http\Controllers\ActivityLogsController;
     })->middleware('auth:sanctum');
 
 
-// Room Slug
-Route::get('/ourroom/{slug}', [RoomController::class, 'indexShowRoomSlug']);
+    // Room Slug
+    Route::get('/ourroom/{slug}', [RoomController::class, 'indexShowRoomSlug']);
 
 // Room
 Route::get('/ourroom', [RoomController::class, 'index']);
