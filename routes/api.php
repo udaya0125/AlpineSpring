@@ -20,8 +20,8 @@ use App\Http\Controllers\ActivityLogsController;
     // Room Slug
     Route::get('/ourroom/{slug}', [RoomController::class, 'indexShowRoomSlug']);
 
-// Room
-Route::get('/ourroom', [RoomController::class, 'index']);
+    // Room
+    Route::get('/ourroom', [RoomController::class, 'index']);
 
 //About us
 Route::get('/ouraboutus', [AboutusController::class, 'index']);
