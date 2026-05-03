@@ -26,8 +26,8 @@ use App\Http\Controllers\ActivityLogsController;
     //About us
     Route::get('/ouraboutus', [AboutusController::class, 'index']);
 
-//Testimonial
-Route::get('/ourtest', [TestimonialController::class, 'index']);
+    //Testimonial
+    Route::get('/ourtest', [TestimonialController::class, 'index']);
 
 // Facility
 Route::get('/ourfacility', [FacilityController::class, 'index']);
