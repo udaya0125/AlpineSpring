@@ -3,11 +3,11 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const AddAboutUsForm = ({ 
-    showForm, 
-    setShowForm, 
+const AddAboutUsForm = ({
+    showForm,
+    setShowForm,
     setReloadTrigger,
-    onClose 
+    onClose,
 }) => {
     const [previewImage, setPreviewImage] = useState(null);
     const [submitting, setSubmitting] = useState(false);
@@ -18,13 +18,13 @@ const AddAboutUsForm = ({
         formState: { errors },
         reset,
         setValue,
-        watch
+        watch,
     } = useForm({
         defaultValues: {
             title: "",
             description: "",
-            image: null
-        }
+            image: null,
+        },
     });
 
     // Watch form values
@@ -52,7 +52,7 @@ const AddAboutUsForm = ({
         const file = e.target.files[0];
         if (file) {
             setValue("image", file);
-            
+
             // Create preview
             const imageUrl = URL.createObjectURL(file);
             setPreviewImage(imageUrl);
@@ -62,11 +62,11 @@ const AddAboutUsForm = ({
     // Handle Form Submit
     const onSubmit = async (data) => {
         const formDataToSend = new FormData();
-        
+
         // Append form data
         formDataToSend.append("title", data.title);
         formDataToSend.append("description", data.description);
-        
+
         // Append image if exists
         if (data.image instanceof File) {
             formDataToSend.append("image", data.image);
@@ -93,7 +93,7 @@ const AddAboutUsForm = ({
         onClose?.();
 
         // Revoke object URL to avoid memory leaks
-        if (previewImage && previewImage.startsWith('blob:')) {
+        if (previewImage && previewImage.startsWith("blob:")) {
             URL.revokeObjectURL(previewImage);
         }
     };
@@ -134,12 +134,13 @@ const AddAboutUsForm = ({
                         <input
                             type="text"
                             id="title"
-                            {...register("title", { 
+                            {...register("title", {
                                 required: "Title is required",
                                 minLength: {
                                     value: 2,
-                                    message: "Title must be at least 2 characters"
-                                }
+                                    message:
+                                        "Title must be at least 2 characters",
+                                },
                             })}
                             className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                             placeholder="Enter title"
@@ -162,12 +163,13 @@ const AddAboutUsForm = ({
                         <textarea
                             id="description"
                             rows={4}
-                            {...register("description", { 
+                            {...register("description", {
                                 required: "Description is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Description must be at least 10 characters"
-                                }
+                                    message:
+                                        "Description must be at least 10 characters",
+                                },
                             })}
                             className="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
                             placeholder="Enter description"
@@ -195,7 +197,10 @@ const AddAboutUsForm = ({
                                 className="hidden"
                                 onChange={handleImageChange}
                             />
-                            <label htmlFor="about-image" className="cursor-pointer">
+                            <label
+                                htmlFor="about-image"
+                                className="cursor-pointer"
+                            >
                                 <Upload className="mx-auto h-12 w-12 text-gray-400 mb-3" />
                                 <p className="text-sm text-gray-600 mb-1">
                                     <span className="font-medium text-indigo-600">
