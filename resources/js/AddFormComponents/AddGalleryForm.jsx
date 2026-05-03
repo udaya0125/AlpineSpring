@@ -1,7 +1,7 @@
 import { X, Upload, Image } from "lucide-react";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import axios from "axios"; 
+import axios from "axios";
 
 const AddGalleryForm = ({
     showForm,
@@ -32,13 +32,15 @@ const AddGalleryForm = ({
         previewImages.forEach((url) => URL.revokeObjectURL(url));
 
         // Create new preview URLs
-        const newPreviewUrls = Array.from(files).map(file => URL.createObjectURL(file));
+        const newPreviewUrls = Array.from(files).map((file) =>
+            URL.createObjectURL(file),
+        );
         setPreviewImages(newPreviewUrls);
 
         // Update form state
-        setGalleryForm(prev => ({
+        setGalleryForm((prev) => ({
             ...prev,
-            images: files
+            images: files,
         }));
 
         // Clear errors when files are selected
@@ -70,7 +72,7 @@ const AddGalleryForm = ({
         setSubmitting(true);
         try {
             const formData = new FormData();
-            
+
             // Append all images
             Array.from(galleryForm.images).forEach((image, index) => {
                 formData.append(`images[${index}]`, image);
@@ -80,8 +82,9 @@ const AddGalleryForm = ({
             handleClose();
         } catch (error) {
             console.error("Submission error:", error);
-            setError("images", { 
-                message: error.response?.data?.message || "Failed to upload images" 
+            setError("images", {
+                message:
+                    error.response?.data?.message || "Failed to upload images",
             });
         } finally {
             setSubmitting(false);
@@ -91,7 +94,7 @@ const AddGalleryForm = ({
     const handleClose = () => {
         setShowForm(false);
         reset();
-        
+
         // Revoke object URLs to avoid memory leaks
         previewImages.forEach((url) => URL.revokeObjectURL(url));
         setPreviewImages([]);
@@ -144,7 +147,8 @@ const AddGalleryForm = ({
                                         return (
                                             Array.from(files).every(
                                                 (file) =>
-                                                    file.size <= 2 * 1024 * 1024
+                                                    file.size <=
+                                                    2 * 1024 * 1024,
                                             ) ||
                                             "Some images are larger than 2MB"
                                         );
@@ -154,7 +158,7 @@ const AddGalleryForm = ({
                                             return true;
                                         return (
                                             Array.from(files).every((file) =>
-                                                file.type.startsWith("image/")
+                                                file.type.startsWith("image/"),
                                             ) ||
                                             "Please select only image files"
                                         );
