@@ -37,6 +37,6 @@ use App\Http\Controllers\ActivityLogsController;
 
     Route::get('/ourgallery', [GalleryController::class, 'index']);
 
-  // Home
+    // Home
 
-  Route::get('/ourhome', [HomeController::class, 'index']);
+    Route::get('/ourhome', [HomeController::class, 'index']);
