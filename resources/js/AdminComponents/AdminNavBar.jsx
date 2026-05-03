@@ -120,7 +120,7 @@ const AdminNavBar = ({ onMenuToggle }) => {
                                 ) : (
                                     <div
                                         className={`w-8 h-8 flex items-center justify-center rounded-full ${getColorClass(
-                                            user?.name
+                                            user?.name,
                                         )}`}
                                     >
                                         <span className="font-bold text-sm">
@@ -152,11 +152,13 @@ const AdminNavBar = ({ onMenuToggle }) => {
                                             ) : (
                                                 <div
                                                     className={`w-10 h-10 flex items-center justify-center rounded-full ${getColorClass(
-                                                        user?.name
+                                                        user?.name,
                                                     )}`}
                                                 >
                                                     <span className="font-bold text-sm">
-                                                        {getInitials(user?.name)}
+                                                        {getInitials(
+                                                            user?.name,
+                                                        )}
                                                     </span>
                                                 </div>
                                             )}
