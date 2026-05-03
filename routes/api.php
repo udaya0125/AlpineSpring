@@ -23,8 +23,8 @@ use App\Http\Controllers\ActivityLogsController;
     // Room
     Route::get('/ourroom', [RoomController::class, 'index']);
 
-//About us
-Route::get('/ouraboutus', [AboutusController::class, 'index']);
+    //About us
+    Route::get('/ouraboutus', [AboutusController::class, 'index']);
 
 //Testimonial
 Route::get('/ourtest', [TestimonialController::class, 'index']);
