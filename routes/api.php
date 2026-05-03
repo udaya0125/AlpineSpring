@@ -29,13 +29,13 @@ use App\Http\Controllers\ActivityLogsController;
     //Testimonial
     Route::get('/ourtest', [TestimonialController::class, 'index']);
 
-// Facility
-Route::get('/ourfacility', [FacilityController::class, 'index']);
+    // Facility
+    Route::get('/ourfacility', [FacilityController::class, 'index']);
 
 
-// Gallery
+    // Gallery
 
-  Route::get('/ourgallery', [GalleryController::class, 'index']);
+    Route::get('/ourgallery', [GalleryController::class, 'index']);
 
   // Home
 
