@@ -3,11 +3,7 @@ import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 
-const AddTestimonialForm = ({ 
-    showForm, 
-    setShowForm, 
-    setReloadTrigger 
-}) => {
+const AddTestimonialForm = ({ showForm, setShowForm, setReloadTrigger }) => {
     const {
         register,
         handleSubmit,
@@ -36,7 +32,7 @@ const AddTestimonialForm = ({
     // Handle Submit
     const onSubmit = async (data) => {
         const formData = new FormData();
-        
+
         // Append form data
         formData.append("name", data.name);
         formData.append("title", data.title);
@@ -45,11 +41,11 @@ const AddTestimonialForm = ({
         try {
             setSubmitting(true);
             await handleCreate(formData);
-            
+
             // Reset form and close
             reset();
             setShowForm(false);
-            
+
             // Show success message
             alert("Testimonial added successfully!");
         } catch (error) {
@@ -110,7 +106,8 @@ const AddTestimonialForm = ({
                                 required: "Name is required",
                                 minLength: {
                                     value: 2,
-                                    message: "Name must be at least 2 characters",
+                                    message:
+                                        "Name must be at least 2 characters",
                                 },
                             })}
                         />
@@ -138,7 +135,8 @@ const AddTestimonialForm = ({
                                 required: "User title is required",
                                 minLength: {
                                     value: 2,
-                                    message: "User type must be at least 2 characters",
+                                    message:
+                                        "User type must be at least 2 characters",
                                 },
                             })}
                         />
@@ -166,11 +164,13 @@ const AddTestimonialForm = ({
                                 required: "Testimonial is required",
                                 minLength: {
                                     value: 10,
-                                    message: "Testimonial must be at least 10 characters",
+                                    message:
+                                        "Testimonial must be at least 10 characters",
                                 },
                                 maxLength: {
                                     value: 500,
-                                    message: "Testimonial must be less than 500 characters",
+                                    message:
+                                        "Testimonial must be less than 500 characters",
                                 },
                             })}
                         />
@@ -195,7 +195,9 @@ const AddTestimonialForm = ({
                             className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-md transition-colors disabled:opacity-50"
                             disabled={submitting}
                         >
-                            {submitting ? "Submitting..." : "Submit Testimonial"}
+                            {submitting
+                                ? "Submitting..."
+                                : "Submit Testimonial"}
                         </button>
                     </div>
                 </form>
