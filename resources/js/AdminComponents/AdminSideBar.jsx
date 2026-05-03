@@ -367,14 +367,12 @@ const AdminSideBar = ({
                         )}
                     </Link>
 
-                  
-
                     {/*User */}
                     <Link
                         href="/user"
                         className={`flex items-center gap-3 px-3 py-2 md:px-3 md:py-3 rounded-xl transition-all w-full text-sm md:text-base ${
-                            isActive('/user') 
-                                ? "bg-gray-400 text-white  border-gray-600" 
+                            isActive("/user")
+                                ? "bg-gray-400 text-white  border-gray-600"
                                 : "hover:bg-gray-100"
                         }`}
                         onClick={() =>
@@ -390,12 +388,12 @@ const AdminSideBar = ({
                             <span className="font-medium">User Management</span>
                         )}
                     </Link>
-                      {/* Logs */}
+                    {/* Logs */}
                     <Link
                         href="/log"
                         className={`flex items-center gap-3 px-3 py-2 md:px-3 md:py-3 rounded-xl transition-all w-full text-sm md:text-base ${
-                            isActive('/log') 
-                                ? "bg-gray-400 text-white  border-gray-600" 
+                            isActive("/log")
+                                ? "bg-gray-400 text-white  border-gray-600"
                                 : "hover:bg-gray-100"
                         }`}
                         onClick={() =>
