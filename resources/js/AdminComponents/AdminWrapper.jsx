@@ -25,9 +25,11 @@ const AdminWrapper = ({ children }) => {
                 />
 
                 {/* Main Content */}
-                <main className={`py-4 md:py-6 w-full px-4 md:px-6 lg:px-12 mt-16 md:mt-0 pt-8 md:pt-24 lg:pt-28 transition-all duration-300 ${
-                    collapsed ? 'lg:ml-20' : 'lg:ml-64'
-                }`}>
+                <main
+                    className={`py-4 md:py-6 w-full px-4 md:px-6 lg:px-12 mt-16 md:mt-0 pt-8 md:pt-24 lg:pt-28 transition-all duration-300 ${
+                        collapsed ? "lg:ml-20" : "lg:ml-64"
+                    }`}
+                >
                     {children}
                 </main>
             </div>
