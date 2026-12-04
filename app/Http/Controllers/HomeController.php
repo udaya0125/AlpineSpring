@@ -14,101 +14,97 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $homes = Home::all();
-        return response()->json($homes);
+        return response()->json(Home::all());
     }
 
     /**
-     * Store a newly uploaded image (one image per record).
+     * Store newly uploaded images (one image per record).
+     * Expects the files under the `images[]` key.
      */
-   public function store(Request $request)
-{
-    $request->validate([
-        'image_path' => 'required|array',
-        'image_path.*' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
-    ]);
+    public function store(Request $request)
+    {
+        $request->validate([
+            'images'   => 'required|array|min:1',
+            'images.*' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
+        ]);
 
-    $createdHomes = [];
+        $createdHomes = [];
 
-    if ($request->hasFile('image_path')) {
-        foreach ($request->file('image_path') as $image) {
+        foreach ($request->file('images') as $image) {
             $path = $image->store('uploads/home', 'public');
 
-            $home = Home::create([
+            $createdHomes[] = Home::create([
                 'image_path' => $path,
             ]);
-
-            $createdHomes[] = $home;
         }
+
+        ActivityLogs::create([
+            'name'       => $request->user() ? $request->user()->name : 'System',
+            'ip_address' => $request->ip(),
+            'title'      => 'Home Images Added - ' . count($createdHomes) . ' image(s)',
+        ]);
+
+        return response()->json([
+            'message' => 'Images uploaded successfully!',
+            'data'    => $createdHomes,
+        ], 201);
     }
 
-    return response()->json([
-        'message' => 'Images uploaded successfully!',
-        'data' => $createdHomes,
-    ], 201);
-}
-
     /**
-     * Update the specified image record (replace single image).
+     * Replace a single image.
      */
     public function update(Request $request, $id)
     {
         $home = Home::findOrFail($id);
 
         $request->validate([
-            'image' => 'required|image|mimes:jpg,jpeg,png,gif|max:2048', // Single image update
+            'image' => 'required|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
         ]);
 
-        // Store old image path for logging
         $oldImagePath = $home->image_path;
 
-        // Delete old image if exists
-        if ($home->image_path && Storage::disk('public')->exists($home->image_path)) {
-            Storage::disk('public')->delete($home->image_path);
-        }
-
-        // Store new image
+        // Store the new image first, so a failed upload never deletes the old one
         $newImagePath = $request->file('image')->store('uploads/home', 'public');
 
         $home->update([
             'image_path' => $newImagePath,
         ]);
 
-        // Create activity log for image update
+        if ($oldImagePath && Storage::disk('public')->exists($oldImagePath)) {
+            Storage::disk('public')->delete($oldImagePath);
+        }
+
         ActivityLogs::create([
-            'name' => $request->user() ? $request->user()->name : 'System',
+            'name'       => $request->user() ? $request->user()->name : 'System',
             'ip_address' => $request->ip(),
-            'title' => 'Home Image Updated - From: ' . basename($oldImagePath) . ' To: ' . basename($newImagePath)
+            'title'      => 'Home Image Updated - From: ' . basename($oldImagePath) . ' To: ' . basename($newImagePath),
         ]);
 
         return response()->json([
             'message' => 'Image updated successfully!',
-            'data' => $home,
+            'data'    => $home,
         ]);
     }
 
     /**
-     * Remove the specified image from storage and database.
+     * Remove the image from storage and database.
      */
     public function destroy(Request $request, $id)
     {
         $home = Home::findOrFail($id);
 
-        // Store image path for logging before deletion
         $imagePath = $home->image_path;
 
-        // Delete image file from storage
-        if ($home->image_path && Storage::disk('public')->exists($home->image_path)) {
-            Storage::disk('public')->delete($home->image_path);
+        if ($imagePath && Storage::disk('public')->exists($imagePath)) {
+            Storage::disk('public')->delete($imagePath);
         }
 
         $home->delete();
 
-        // Create activity log for image deletion
         ActivityLogs::create([
-            'name' => $request->user() ? $request->user()->name : 'System',
+            'name'       => $request->user() ? $request->user()->name : 'System',
             'ip_address' => $request->ip(),
-            'title' => 'Home Image Deleted - ' . basename($imagePath)
+            'title'      => 'Home Image Deleted - ' . basename($imagePath),
         ]);
 
         return response()->json(['message' => 'Image deleted successfully!']);

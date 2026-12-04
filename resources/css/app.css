@@ -2,6 +2,26 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ::-webkit-scrollbar {
+    width: 10px;
+} */
+
+/* Track */
+/* ::-webkit-scrollbar-track {
+    background: white;
+} */
+
+/* Handle */
+/* ::-webkit-scrollbar-thumb {
+    background: #c19a6b;
+} */
+
+/* Handle on hover */
+/* ::-webkit-scrollbar-thumb:hover {
+    background: #c19a6b;
+} */
+
+
 ::-webkit-scrollbar {
     width: 10px;
 }
@@ -13,10 +33,16 @@
 
 /* Handle */
 ::-webkit-scrollbar-thumb {
-    background: #c19a6b;
+    background: #fdb813; /* sun yellow */
 }
 
 /* Handle on hover */
 ::-webkit-scrollbar-thumb:hover {
-    background: #c19a6b;
+    background: #f59e0b; /* deeper sun orange */
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: #fdb813 white;
 }

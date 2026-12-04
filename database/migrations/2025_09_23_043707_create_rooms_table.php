@@ -11,8 +11,12 @@ class CreateRoomsTable extends Migration
         Schema::create('rooms', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('room_no')->unique();
+            $table->string('category');
             $table->longtext('description');
+            $table->string('view')->nullable();
+            $table->string('occupancy')->nullable();
+            $table->string('size')->nullable();
+            $table->string('bed')->nullable();
             $table->string('slug')->unique();
             $table->timestamps();
         });

@@ -14,11 +14,17 @@ class FacilityController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    // public function index()
+    // {
+    //     $facilities = Facility::all();
+    //     return response()->json($facilities);
+    // }
+
     public function index()
-    {
-        $facilities = Facility::all();
-        return response()->json($facilities);
-    }
+{
+    $facilities = Facility::latest()->get(); // created_at DESC
+    return response()->json($facilities);
+}
 
     /**
      * Store a newly created resource in storage.

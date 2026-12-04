@@ -230,7 +230,7 @@
 
 import AddGalleryForm from "@/AddFormComponents/AddGalleryForm";
 import AdminWrapper from "@/AdminComponents/AdminWrapper";
-import { Camera, ChevronLeft, ChevronRight, X, Trash } from "lucide-react";
+import { Camera, ChevronLeft, ChevronRight, X, Trash, Plus } from "lucide-react";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import ReactPaginate from "react-paginate";
@@ -348,9 +348,10 @@ const Gallery = () => {
                         </div>
                         <button
                             onClick={() => setShowForm(true)}
-                            className="bg-red-500 text-white px-3 py-2 rounded-md hover:bg-red-600 transition whitespace-nowrap"
+                            className="px-4 py-2 flex items-center gap-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition"
                         >
-                            Add Image
+                            <Plus size={18} className="hidden sm:block" />
+                            Create
                         </button>
                     </div>
 

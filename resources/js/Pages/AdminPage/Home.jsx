@@ -308,10 +308,10 @@ const Home = () => {
                     </div>
                     <button
                         onClick={handleAddNew}
-                        className="w-full sm:w-auto py-2.5 px-4 sm:px-6 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg shadow transition duration-200 ease-in-out transform hover:scale-[1.02] flex items-center justify-center gap-2 text-sm md:text-base"
+                        className="px-4 py-2 flex items-center gap-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition"
                     >
                         <Plus size={18} className="hidden sm:block" />
-                        <span>Add Image</span>
+                        <span>Create</span>
                     </button>
                 </div>
 

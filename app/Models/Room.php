@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 class Room extends Model
 {
     protected $fillable = [
-        'title','room_no','description','slug'
+        'title','category','description' ,'view','occupancy','size','bed','slug'
     ];
 
     public function images()
@@ -16,34 +16,39 @@ class Room extends Model
         return $this->hasMany(RoomImage::class);
     }
 
-    protected static function boot()
-    {
-        parent::boot();
+    public function amenities()
+{
+    return $this->hasMany(RoomAmenity::class);
+}
 
-        static::creating(function ($room) {
-            $room->slug = static::generateUniqueSlug($room->title);
-        });
+    // protected static function boot()
+    // {
+    //     parent::boot();
 
-        static::updating(function ($room) {
-            if ($room->isDirty('title')) {
-                $room->slug = static::generateUniqueSlug($room->title, $room->id);
-            }
-        });
-    }
+    //     static::creating(function ($room) {
+    //         $room->slug = static::generateUniqueSlug($room->title);
+    //     });
 
-    private static function generateUniqueSlug($title, $ignoreId = null)
-    {
-        $slug = Str::slug($title);
-        $originalSlug = $slug;
-        $count = 1;
+    //     static::updating(function ($room) {
+    //         if ($room->isDirty('title')) {
+    //             $room->slug = static::generateUniqueSlug($room->title, $room->id);
+    //         }
+    //     });
+    // }
 
-        // check if slug already exists
-        while (static::where('slug', $slug)
-            ->when($ignoreId, fn($query) => $query->where('id', '!=', $ignoreId))
-            ->exists()) {
-            $slug = $originalSlug . '-' . $count++;
-        }
+    // private static function generateUniqueSlug($title, $ignoreId = null)
+    // {
+    //     $slug = Str::slug($title);
+    //     $originalSlug = $slug;
+    //     $count = 1;
 
-        return $slug;
-    }
+    //     // check if slug already exists
+    //     while (static::where('slug', $slug)
+    //         ->when($ignoreId, fn($query) => $query->where('id', '!=', $ignoreId))
+    //         ->exists()) {
+    //         $slug = $originalSlug . '-' . $count++;
+    //     }
+
+    //     return $slug;
+    // }
 }
