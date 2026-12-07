@@ -11,4 +11,9 @@ class HomeAboutus extends Model
     protected $fillable = [
         'title','description','image'
     ];
+
+    public function sections()
+    {
+        return $this->hasMany(HomeAboutusSection::class, 'home_aboutus_id');
+    }
 }

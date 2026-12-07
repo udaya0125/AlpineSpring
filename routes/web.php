@@ -16,6 +16,8 @@ use App\Http\Controllers\CareerController;
 use App\Http\Controllers\CareerFormController;
 use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\HomeAboutusController;
+use App\Http\Controllers\HeroController;
 
 // Route::get('/', function () {
 //     return Inertia::render('Welcome', [
@@ -278,7 +280,7 @@ Route::middleware('auth')->group(function () {
     // ******************************************************************************* */
 
     Route::get('/home-about-us',function(){
-        return Inertia::render('AdminPage/HomeAboutUs');
+        return Inertia::render('AdminPage/HomePage');
     });
 
 
@@ -289,10 +291,21 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/ourhomeaboutus', [HomeAboutusController::class, 'index'])->name('ourhomeaboutus.index');
     Route::post('/ourhomeaboutus', [HomeAboutusController::class, 'store'])->name('ourhomeaboutus.store');
+    Route::post('/ourhomeaboutus/{id}/sections', [HomeAboutusController::class, 'createSections'])->name('ourhomeaboutus.sections.store');
     Route::put('/ourhomeaboutus/{id}', [HomeAboutusController::class, 'update'])->name('ourhomeaboutus.update');
+    Route::put('/ourhomeaboutus/{id}/sections/{sectionId}', [HomeAboutusController::class, 'updateSection'])->name('ourhomeaboutus.sections.update');
     Route::delete('/ourhomeaboutus/{id}', [HomeAboutusController::class, 'destroy'])->name('ourhomeaboutus.destroy');
 
 
+
+    // ******************************************************************************* */
+    // ------- Controller routes for HeroController ------- /
+    // ******************************************************************************* */
+
+    Route::get('/ourheroes', [HeroController::class, 'index'])->name('ourheroes.index');
+    Route::post('/ourheroes', [HeroController::class, 'store'])->name('ourheroes.store');
+    Route::put('/ourheroes/{id}', [HeroController::class, 'update'])->name('ourheroes.update');
+    Route::delete('/ourheroes/{id}', [HeroController::class, 'destroy'])->name('ourheroes.destroy');
 });
 
 require __DIR__.'/auth.php';
